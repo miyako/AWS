@@ -17,6 +17,7 @@ import initialize
 import rename_feature
 
 
+@unittest.skipUnless((ROOT / "cli-starters").is_dir(), "template starter fixtures are absent after initialization")
 class BumpReleaseTests(unittest.TestCase):
     def setUp(self):
         self.root = ROOT / (".bump-release-test-" + uuid.uuid4().hex)

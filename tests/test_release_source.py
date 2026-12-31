@@ -19,6 +19,7 @@ import initialize
 import release_source
 
 
+@unittest.skipUnless((ROOT / "cli-starters").is_dir(), "template starter fixtures are absent after initialization")
 class ReleaseSourceTests(unittest.TestCase):
     repository = "owner/CaseTools"
     origin_url = "https://github.com/owner/CaseTools.git"
