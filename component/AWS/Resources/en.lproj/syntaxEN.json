@@ -1,0 +1,808 @@
+{
+	"_method_": {},
+	"cs.AWSKit": {
+		"S3": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *options* : Object )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"options",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"CDN": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *options* : Object )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"options",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"Certificate": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *options* : Object )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"options",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"SSO": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *options* : Object )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"options",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"IAM": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *options* : Object )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"options",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"Cognito": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *options* : Object )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"options",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"_CLI": {
+			"new()": {
+				"Syntax": "**.new**( *executableName* : Text; *target* : Text )",
+				"Params": [
+					[
+						"executableName",
+						"Text",
+						"->"
+					],
+					[
+						"target",
+						"Text",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"_AWS": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *options* : Object )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"options",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		}
+	},
+	"S3": {
+		"presign()": {
+			"Syntax": "**.presign**( *bucket* : Text; *key* : Text; *expiresSeconds* : Integer )->result : Object",
+			"Params": [
+				[
+					"bucket",
+					"Text",
+					"->"
+				],
+				[
+					"key",
+					"Text",
+					"->"
+				],
+				[
+					"expiresSeconds",
+					"Integer",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"upload()": {
+			"Syntax": "**.upload**( *bucket* : Text; *source* : Variant; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"bucket",
+					"Text",
+					"->"
+				],
+				[
+					"source",
+					"Variant",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"download()": {
+			"Syntax": "**.download**( *bucket* : Text; *key* : Text; *destination* : Variant; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"bucket",
+					"Text",
+					"->"
+				],
+				[
+					"key",
+					"Text",
+					"->"
+				],
+				[
+					"destination",
+					"Variant",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"objects()": {
+			"Syntax": "**.objects**( *bucket* : Text; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"bucket",
+					"Text",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"createBucket()": {
+			"Syntax": "**.createBucket**( *bucket* : Text )->result : Object",
+			"Params": [
+				[
+					"bucket",
+					"Text",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"buckets()": {
+			"Syntax": "**.buckets**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"_inheritedFrom_": "_AWS"
+	},
+	"_Process": {
+		"execute()": {
+			"Syntax": "**.execute**( *file* : 4D.File; *arguments* : Collection; *settings* : Object )->result : Object",
+			"Params": [
+				[
+					"file",
+					"4D.File",
+					"->"
+				],
+				[
+					"arguments",
+					"Collection",
+					"->"
+				],
+				[
+					"settings",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"quote()": {
+			"Syntax": "**.quote**( *argument* : Text )->quoted : Text",
+			"Params": [
+				[
+					"argument",
+					"Text",
+					"->"
+				],
+				[
+					"quoted",
+					"Text",
+					"<-"
+				]
+			],
+			"Summary": ""
+		}
+	},
+	"CDN": {
+		"pointDomain()": {
+			"Syntax": "**.pointDomain**( *id* : Text; *domain* : Text; *hostedZoneId* : Text )->result : Object",
+			"Params": [
+				[
+					"id",
+					"Text",
+					"->"
+				],
+				[
+					"domain",
+					"Text",
+					"->"
+				],
+				[
+					"hostedZoneId",
+					"Text",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"invalidate()": {
+			"Syntax": "**.invalidate**( *id* : Text; *paths* : Collection )->result : Object",
+			"Params": [
+				[
+					"id",
+					"Text",
+					"->"
+				],
+				[
+					"paths",
+					"Collection",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"status()": {
+			"Syntax": "**.status**( *id* : Text )->result : Object",
+			"Params": [
+				[
+					"id",
+					"Text",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"allowBucket()": {
+			"Syntax": "**.allowBucket**( *id* : Text; *bucket* : Text )->result : Object",
+			"Params": [
+				[
+					"id",
+					"Text",
+					"->"
+				],
+				[
+					"bucket",
+					"Text",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"create()": {
+			"Syntax": "**.create**( *bucket* : Text; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"bucket",
+					"Text",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"_inheritedFrom_": "_AWS"
+	},
+	"Certificate": {
+		"validateDNS()": {
+			"Syntax": "**.validateDNS**( *arn* : Text; *hostedZoneId* : Text )->result : Object",
+			"Params": [
+				[
+					"arn",
+					"Text",
+					"->"
+				],
+				[
+					"hostedZoneId",
+					"Text",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"status()": {
+			"Syntax": "**.status**( *arn* : Text )->result : Object",
+			"Params": [
+				[
+					"arn",
+					"Text",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"request()": {
+			"Syntax": "**.request**( *domain* : Text; *alternativeNames* : Collection )->result : Object",
+			"Params": [
+				[
+					"domain",
+					"Text",
+					"->"
+				],
+				[
+					"alternativeNames",
+					"Collection",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"_inheritedFrom_": "_AWS"
+	},
+	"SSO": {
+		"login()": {
+			"Syntax": "**.login**( *seconds* : Integer )->result : Object",
+			"Params": [
+				[
+					"seconds",
+					"Integer",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"logout()": {
+			"Syntax": "**.logout**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"loginPoll()": {
+			"Syntax": "**.loginPoll**( *handle* : Text )->result : Object",
+			"Params": [
+				[
+					"handle",
+					"Text",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"whoami()": {
+			"Syntax": "**.whoami**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"loginStart()": {
+			"Syntax": "**.loginStart**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"_inheritedFrom_": "_AWS"
+	},
+	"IAM": {
+		"putRolePolicy()": {
+			"Syntax": "**.putRolePolicy**( *roleName* : Text; *policyName* : Text; *policy* : Object )->result : Object",
+			"Params": [
+				[
+					"roleName",
+					"Text",
+					"->"
+				],
+				[
+					"policyName",
+					"Text",
+					"->"
+				],
+				[
+					"policy",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"createRole()": {
+			"Syntax": "**.createRole**( *name* : Text; *trustPolicy* : Object )->result : Object",
+			"Params": [
+				[
+					"name",
+					"Text",
+					"->"
+				],
+				[
+					"trustPolicy",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"roles()": {
+			"Syntax": "**.roles**( *options* : Object )->result : Object",
+			"Params": [
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"_inheritedFrom_": "_AWS"
+	},
+	"Cognito": {
+		"createIdentityProvider()": {
+			"Syntax": "**.createIdentityProvider**( *userPoolId* : Text; *provider* : Object )->result : Object",
+			"Params": [
+				[
+					"userPoolId",
+					"Text",
+					"->"
+				],
+				[
+					"provider",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"createAppClient()": {
+			"Syntax": "**.createAppClient**( *userPoolId* : Text; *name* : Text; *callbackUrls* : Collection; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"userPoolId",
+					"Text",
+					"->"
+				],
+				[
+					"name",
+					"Text",
+					"->"
+				],
+				[
+					"callbackUrls",
+					"Collection",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"userPools()": {
+			"Syntax": "**.userPools**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"refresh()": {
+			"Syntax": "**.refresh**( *domain* : Text; *clientId* : Text; *refreshToken* : Text )->result : Object",
+			"Params": [
+				[
+					"domain",
+					"Text",
+					"->"
+				],
+				[
+					"clientId",
+					"Text",
+					"->"
+				],
+				[
+					"refreshToken",
+					"Text",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"signIn()": {
+			"Syntax": "**.signIn**( *app* : Object )->result : Object",
+			"Params": [
+				[
+					"app",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"_inheritedFrom_": "_AWS"
+	},
+	"_CLI": {
+		"execute()": {
+			"Syntax": "**.execute**( *arguments* : Collection; *settings* : Object )->result : Object",
+			"Params": [
+				[
+					"arguments",
+					"Collection",
+					"->"
+				],
+				[
+					"settings",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get compiled()": {
+			"Syntax": "**.get compiled**()->compiled : Boolean",
+			"Params": [
+				[
+					"compiled",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"target": {
+			"Syntax": "target : Text"
+		},
+		"executableName": {
+			"Syntax": "executableName : Text"
+		}
+	},
+	"_AWS": {
+		"capabilities()": {
+			"Syntax": "**.capabilities**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"version()": {
+			"Syntax": "**.version**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"region": {
+			"Syntax": "region : Text"
+		},
+		"profile": {
+			"Syntax": "profile : Text"
+		}
+	}
+}

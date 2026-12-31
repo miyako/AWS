@@ -1,3 +1,75 @@
+# AWS: AWSKit 4D component
+
+Built on [miyako/4d-component-template](https://github.com/miyako/4d-component-template). Workflow and release rules are in [AGENTS.md](AGENTS.md).
+
+## Layers
+
+    host code
+      cs.AWSKit.{SSO, Cognito, IAM, S3, Certificate, CDN}   feature API
+      cs._AWS                                               request / response
+      cs._CLI -> cs._Process -> 4D.SystemWorker             template adapter (+ stdin, timeout)
+      Resources/bin/.../awskit                              Go, AWS SDK for Go v2
+      AWS APIs (SigV4 over HTTPS)
+
+Protocol: `awskit <group> <operation>`, parameters as one JSON object on stdin,
+one JSON line back (stdout on success, stderr on failure; exit 0, 1 = AWS or
+runtime error, 2 = invalid arguments). `awskit ops` lists the closed catalog.
+
+## Example: publish a static site with TLS
+
+```4d
+var $target : Text
+$target:=Is Windows ? "Windows-x64" : "macOS-universal"
+var $o : Object
+$o:={profile: "dev"; region: "ap-northeast-1"}
+
+var $r : Object
+$r:=cs.AWSKit.SSO.new($target; $o).login()
+
+var $s3 : cs.AWSKit.S3
+$s3:=cs.AWSKit.S3.new($target; $o)
+$r:=$s3.createBucket("example-site-bucket")
+$r:=$s3.upload("example-site-bucket"; Folder("/RESOURCES/site"))
+
+var $cert : cs.AWSKit.Certificate
+$cert:=cs.AWSKit.Certificate.new($target; {profile: "dev"})
+$r:=$cert.request("www.example.com")
+var $arn : Text
+$arn:=$r.value.arn
+$r:=$cert.validateDNS($arn; "Z123EXAMPLE")  // retry until the records exist
+// poll $cert.status($arn) until value.status="ISSUED"
+
+var $cdn : cs.AWSKit.CDN
+$cdn:=cs.AWSKit.CDN.new($target; $o)
+$r:=$cdn.create("example-site-bucket"; {aliases: ["www.example.com"]; certificateArn: $arn})
+$r:=$cdn.pointDomain($r.value.id; "www.example.com"; "Z123EXAMPLE")
+```
+
+Check `$r.ok` after every call; it is omitted above for brevity.
+
+## Deliberate limits
+- No delete operations, no IAM users or long-lived access keys, no arbitrary API passthrough.
+- Not a clone of the `aws` CLI: add operations one at a time to the catalog.
+- Calls are synchronous; run long ones in a worker. No progress or cancellation yet.
+- Credentials come from the SDK default chain. Pass `profile` explicitly: GUI apps
+  often do not inherit shell variables, and a 4D Server service account has its own home folder.
+
+## Still to do before release
+- Compile with tool4d and run the 4D classes (not done for this sketch).
+- Port `tests/host/` and `tests/host/contract.json`, which still exercise `Greeting`.
+- Try each operation against a real AWS account with a least-privilege policy.
+- Choose the repository name and logo. A rename means initializing the template again.
+- Many template Python tests expect an uninitialized template and fail after initialization.
+- macOS binaries cannot be fully static: Go links the system library dynamically.
+  Linux builds are static; Windows builds need only system DLLs.
+- `cli/go.mod` needs Go 1.25 or newer (the template states 1.23).
+- CloudFront serves `index.html` at the root only, not for subfolders.
+- `cli/go.sum` was made with the checksum database off. Delete it and run `go mod tidy` to regenerate it with verification.
+
+---
+
+The template's original README follows. Its `Greeting` examples no longer apply.
+
 # 4D CLI component template
 
 An agent-ready **real 4D component project** wrapping a native CLI on macOS and
@@ -179,15 +251,15 @@ scripts/                              initialize/build/compile/package/test
 The **component/project/catalog/package/release ZIP name MUST equal the repository
 basename** for dependency-manager releases. Namespace is independent:
 `settings.4DSettings` is XML with
-`<general component_classStore_name="TemplateCLI"/>`.
-Host code uses `cs.TemplateCLI.Greeting`; internal code uses `cs.Greeting`.
+`<general component_classStore_name="AWSKit"/>`.
+Host code uses `cs.AWSKit.Greeting`; internal code uses `cs.Greeting`.
 4D shares classes through the namespace: underscores are internal **by
 convention**, not private access or an exported-class manifest.
 
 Class docs:
-[Greeting](component/4d-component-template/Documentation/Classes/Greeting.md),
-[_CLI](component/4d-component-template/Documentation/Classes/_CLI.md),
-[_Process](component/4d-component-template/Documentation/Classes/_Process.md).
+[Greeting](component/AWS/Documentation/Classes/SSO.md),
+[_CLI](component/AWS/Documentation/Classes/_CLI.md),
+[_Process](component/AWS/Documentation/Classes/_Process.md).
 The actual compiler generates `Resources/en.lproj/syntaxEN.json`, preventing
 stale completion metadata.
 
@@ -196,14 +268,14 @@ stale completion metadata.
 After installation, use your initialized namespace:
 
 ```4d
-var $tool : cs.TemplateCLI.Greeting
+var $tool : cs.AWSKit.Greeting
 var $result : Object
 var $target : Text
 $target:="macOS-universal"
 If (Is Windows)
   $target:="Windows-x64"
 End if
-$tool:=cs.TemplateCLI.Greeting.new($target)
+$tool:=cs.AWSKit.Greeting.new($target)
 $result:=$tool.greet("4D")
 If ($result.ok)
   ALERT($result.value.message)  // Hello, 4D!
@@ -227,8 +299,8 @@ UTF-8, exactly one JSON line, LF on both systems, protocol version 1:
 
 | Invocation | Status / stdout / stderr |
 | --- | --- |
-| `component-cli greet --name "4D"` | 0 / `{"protocol":1,"message":"Hello, 4D!"}` + LF / empty |
-| `component-cli --version` | 0 / `{"protocol":1,"version":"0.1.0"}` + LF / empty |
+| `awskit greet --name "4D"` | 0 / `{"protocol":1,"message":"Hello, 4D!"}` + LF / empty |
+| `awskit --version` | 0 / `{"protocol":1,"version":"0.1.0"}` + LF / empty |
 | Invalid/unknown/missing/duplicate args, empty or malformed UTF-8 name | 2 / empty / error JSON below + LF |
 
 ```json
