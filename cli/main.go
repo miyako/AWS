@@ -20,7 +20,7 @@ import (
 	"github.com/aws/smithy-go"
 )
 
-const versionLine = `{"protocol":1,"version":"21.0.0"}`
+const versionLine = `{"protocol":1,"version":"21.0.1"}`
 
 // Common is accepted by every operation.
 type Common struct {

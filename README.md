@@ -88,7 +88,7 @@ JSON line:
 
 | Invocation | stdout |
 | --- | --- |
-| `awskit --version` | `{"protocol":1,"version":"21.0.0"}` |
+| `awskit --version` | `{"protocol":1,"version":"21.0.1"}` |
 
 The catalog is closed: there is no arbitrary service/operation passthrough. The
 component classes are the supported API. Parameters use explicit JSON fields,

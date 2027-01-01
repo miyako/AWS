@@ -6,4 +6,4 @@ IAM Identity Center sign-in: `loginStart()`, `loginPoll(handle)`, `login({second
 
 Every method returns `{ok; value}` or `{ok: False; error: {code; message}}`.
 
-`version()` runs `awskit --version`, whose output is `{"protocol":1,"version":"21.0.0"}`.
+`version()` runs `awskit --version`, whose output is `{"protocol":1,"version":"21.0.1"}`.
