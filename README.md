@@ -86,6 +86,10 @@ JSON line:
 - invalid arguments: the same error envelope, exit `2`
 - discovery: `awskit --version` and `awskit ops`
 
+| Invocation | stdout |
+| --- | --- |
+| `awskit --version` | `{"protocol":1,"version":"21.0.0"}` |
+
 The catalog is closed: there is no arbitrary service/operation passthrough. The
 component classes are the supported API. Parameters use explicit JSON fields,
 unknown fields are rejected, and each operation has a finite `timeoutSeconds`
@@ -157,3 +161,23 @@ python3 scripts/test_4d.py --root . --tool4d .tools/tool4d.app/Contents/MacOS/to
 Release publication is handled by the `Build` GitHub Actions workflow. Version
 `0.1.0` requires both Apple notarization and Windows Authenticode signing; the
 Windows executable is signed through `miyako/4d-windows-signing`.
+
+
+## Component package layout and releases
+
+The authoritative component version is stored in the root `Info.plist` and is
+synchronized with `package.json`, `template.json`, CLI metadata, documentation
+and host contracts. Release archives contain `<repository>.4dbase/Contents/`
+with `Contents/Info.plist` and the component resources under `Contents/`.
+
+For tool4d 20.8 host acceptance only, `scripts/test_4d.py` stages a temporary
+exact-byte runtime view with the archived `.4DZ`, `Resources`, and `Libraries`
+adjacent to one another. This view is test-only and is never substituted for the
+strict `Contents/`-based release ZIP.
+
+Run **Build** on `main` with the optional semantic `mode` input (patch is the
+default). One dispatch bumps and synchronizes the plist and other version
+surfaces, commits the prepared source, validates that exact commit, and uses
+the bumped version as the prefix-free tag. The former standalone version-bump
+workflow is no longer used. Existing tags, releases and signing policy entries
+are not rewritten.
