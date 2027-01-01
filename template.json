@@ -6,6 +6,6 @@
   "cli": "awskit",
   "language": "go",
   "feature": "AWS wrapper: IAM Identity Center and Cognito sign-in, IAM, S3, CloudFront, ACM",
-  "version": "0.1.0",
+  "version": "21.0.0",
   "feature_class": "SSO"
 }
