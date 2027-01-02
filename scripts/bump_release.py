@@ -202,7 +202,8 @@ def plan(root, version, repository=None):
     # Adopted features sometimes expose a component version on the constructor.
     literal(feature_path, r'(?i:\bThis\.(?:componentVersion|cliVersion|version)\s*:=\s*")(?P<version>[^"\r\n]*)"')
     literal("tests/host/Project/Sources/Methods/Smoke.4dm",
-            r'\.value\.version\s*[#=]\s*"(?P<version>[^"\r\n]+)"', required=True)
+            r'(?:\.value\.version|JSON Parse\(\$result\.stdout\)\.version)\s*[#=]\s*"(?P<version>[^"\r\n]+)"',
+            required=True)
     literal("README.md", r"^\|[^\n]*`" + re.escape(config["cli"])
             + r" --version`[^\n]*" + protocol, required=True)
     literal(component / "Documentation/Classes" / (feature + ".md"), protocol, required=True)

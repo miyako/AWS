@@ -124,7 +124,7 @@ $report.fileArgument:=$result
 If (Not($result.ok))
 	$report.success:=False
 Else
-	If (JSON Parse($result.stdout).version#"0.1.0")
+	If (JSON Parse($result.stdout).version#"21.0.1")
 		$report.success:=False
 	End if
 End if
@@ -164,7 +164,7 @@ End if
 If (Not($result.ok))
 	$report.success:=False
 Else
-	If (JSON Parse($result.stdout).version#"0.1.0")
+	If (JSON Parse($result.stdout).version#"21.0.1")
 		$report.success:=False
 	End if
 End if
