@@ -20,7 +20,7 @@ class AwsKitCLI(unittest.TestCase):
             version = json.loads((ROOT / "template.json").read_text(encoding="utf-8"))["version"]
             smoke_test(executable, version, ROOT / "tests/cli-contract.json")
             output = subprocess.run([str(executable), "--version"], capture_output=True, check=True).stdout
-            self.assertEqual(output, b'{"protocol":1,"version":"21.0.1"}\n')
+            self.assertEqual(output, b'{"protocol":1,"version":"21.0.2"}\n')
 
 
 if __name__ == "__main__":

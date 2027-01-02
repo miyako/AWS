@@ -1,6 +1,6 @@
 {
   "name": "AWS",
-  "version": "21.0.1",
+  "version": "21.0.2",
   "private": true,
   "description": "AWS wrapper: IAM Identity Center and Cognito sign-in, IAM, S3, CloudFront, ACM",
   "license": "MIT",
